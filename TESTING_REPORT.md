@@ -41,7 +41,7 @@ Registration and earlier suites were rerun successfully against this revision. T
 
 ## Build and publication review
 
-The finalization process compiles current source and an allowlist-only fresh source snapshot using the documented Maven dependencies. COMMIT_FILES.txt enumerates the exact proposed publication set. The candidate receives redacted Gitleaks scanning, supplementary credential/private-path checks, .gitignore assertions and SHA256 source/snapshot comparisons. Generated tests, fixture databases, credentials, caches, class files, scans, screenshots and runtime configuration under .test-tools are excluded. See FINAL_REVIEW.md for the completed review status.
+The finalization process compiles current source and an allowlist-only fresh source snapshot using the documented Maven dependencies. [`COMMIT_FILES.txt`](COMMIT_FILES.txt) enumerates the exact proposed publication set. The candidate receives redacted Gitleaks scanning, supplementary credential/private-path checks, `.gitignore` assertions and SHA256 source/snapshot comparisons. Generated tests, fixture databases, credentials, caches, class files, scans, screenshots and runtime configuration under `.test-tools` are excluded. See [`FINAL_REVIEW.md`](FINAL_REVIEW.md) for the completed review status.
 
 ## Remaining limitations
 
