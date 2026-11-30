@@ -29,13 +29,13 @@ Java, JavaFX and FXML, Maven, MySQL, JDBC, and JUnit 5. Passwords use salted PBK
 2. Create a new, empty local MySQL database. Set `HOSPITAL_DB_URL`, `HOSPITAL_DB_USER`, and `HOSPITAL_DB_PASSWORD` in your terminal. See [the configuration example](.env.example) for the expected names and URL format. The file is a reference; the app does not load it automatically.
 3. From the repository directory, initialize the empty schema using a setup account. In PowerShell:
 
-```powershell
-mvn compile dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
-$cp = 'target/classes;' + (Get-Content target/classpath.txt -Raw).Trim()
-$env:HOSPITAL_DB_INITIALIZE = 'true'
-java -cp $cp application.tools.InitializeDatabase
-$env:HOSPITAL_DB_INITIALIZE = 'false'
-```
+   ```powershell
+   mvn compile dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
+   $cp = 'target/classes;' + (Get-Content target/classpath.txt -Raw).Trim()
+   $env:HOSPITAL_DB_INITIALIZE = 'true'
+   java -cp $cp application.tools.InitializeDatabase
+   $env:HOSPITAL_DB_INITIALIZE = 'false'
+   ```
 
 4. Switch to a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
 5. Choose **Créer un compte médecin**, enter synthetic details and a unique password of at least 12 characters, then sign in. Use **Mes Patients → Ajouter un patient** to create your first patient.
