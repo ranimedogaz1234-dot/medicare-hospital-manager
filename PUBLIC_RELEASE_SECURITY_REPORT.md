@@ -6,11 +6,11 @@ Review date: 2026-11-09. Verdict: **READY FOR PUBLICATION**, specifically as a t
 
 ## Exact publication boundary and Git history
 
-COMMIT_FILES.txt enumerates 85 proposed files, matching the nonignored project set exactly. Source, FXML, CSS, placeholder environment settings, Maven configuration and preparation documents are included. A fresh candidate was copied and SHA256-hashed. Application source matched the previous reviewed candidate; this audit updates reports only.
+[`COMMIT_FILES.txt`](COMMIT_FILES.txt) enumerates 85 proposed files, matching the nonignored project set exactly. Source, FXML, CSS, placeholder environment settings, Maven configuration and preparation documents are included. A fresh candidate was copied and SHA256-hashed. Application source matched the previous reviewed candidate; this audit updates reports only.
 
-There is no project .git file/directory or inherited Git repository. No commits, branches, tags or historical blobs exist here to scan or publish. No history was initialized. A future first commit must use only the reviewed project allowlist, without old/unrelated history or forced ignored files.
+There is no project `.git` file/directory or inherited Git repository. No commits, branches, tags or historical blobs exist here to scan or publish. No history was initialized. A future first commit must use only the reviewed project allowlist, without old/unrelated history or forced ignored files.
 
-Actual credentials, local runtime configuration, populated test databases, screenshots, test classes/scripts, scanners, dependencies/cache and target output remain excluded under .gitignore. No database dumps, real patients, staff-account records or generated test secrets are part of this source set. .env.example contains explicit placeholders.
+Actual credentials, local runtime configuration, populated test databases, screenshots, test classes/scripts, scanners, dependencies/cache and target output remain excluded under `.gitignore`. No database dumps, real patients, staff-account records or generated test secrets are part of this source set. [`.env.example`](.env.example) contains explicit placeholders.
 
 ## Secrets, personal data and dependency findings
 
