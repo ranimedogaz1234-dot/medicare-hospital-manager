@@ -50,6 +50,7 @@ Self-registration does not verify medical identity or email ownership. This is a
 Shared patient profiles remain available to assigned doctors; private consultation records remain scoped to their owning doctor. Slots currently use a documented fixed 30-minute duration. Direct SQL/other applications do not participate in application row-lock scheduling. Exhaustive concurrent reassignment/revocation, multi-process/session lifecycle, legacy corrupt dates/times, full manual dialog coverage, every screen size, load and penetration testing remain unverified. Runtime patch status, asset rights and the administrator CLI's actual hidden-password console interaction are not certified. No new clinical decision logic, credential verification or production readiness is claimed.
 
 README documents fresh setup, explicit additive local schema preparation, time-zone configuration, immediate doctor registration and record privacy. No Git initialization, commit, repository creation, push or publication was performed.
+
 ## Exact changed publication files
 
 These repository-relative paths changed from the previous reviewed candidate:
