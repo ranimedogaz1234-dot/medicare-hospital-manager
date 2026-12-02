@@ -48,7 +48,7 @@ For the optional administrator workspace, run `java -cp $cp application.tools.Cr
 mvn test
 ```
 
-JUnit 5 tests in [`test/`](test/) cover the logic that does not need a database: password hashing and verification (PBKDF2, tamper and malformed-hash rejection, rehash detection), appointment rules (status normalisation, date/time validation, future-date and reason checks), doctor sign-up validation, and the assistant's command routing. They run on every push and pull request in [GitHub Actions](.github/workflows/ci.yml).
+JUnit 5 tests in [`test/`](test/) cover the logic that does not need a database: password hashing and verification (PBKDF2, tamper and malformed-hash rejection, rehash detection), appointment rules (status normalisation, date/time validation, future-date and reason checks), doctor sign-up validation, and the assistant's command routing. They run on every push and pull request in [GitHub Actions](.github/workflows/ci.yml), which uses `mvn -B -ntp verify` (compile, then the same tests).
 
 ## Verification and limitations
 
