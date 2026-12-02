@@ -45,7 +45,7 @@ Java (compiled for release 21, run on JDK 25), JavaFX 25 and FXML, Maven, MySQL 
    HOSPITAL_DB_INITIALIZE=true java -cp "$cp" application.tools.InitializeDatabase
    ```
 
-4. Switch to a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
+4. Point `HOSPITAL_DB_USER` and `HOSPITAL_DB_PASSWORD` at a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
 5. Choose **Créer un compte médecin**, enter synthetic details and a unique password of at least 12 characters, then sign in. Use **Mes Patients → Ajouter un patient** to create your first patient.
 
 For the optional administrator workspace, run `java -cp $cp application.tools.CreateAdmin` in an interactive terminal. There are no default credentials. For an existing **local demo** database, back it up and review the schema first. The `application.tools.InitializeClinicalWorkspace` utility adds missing patient assignment and clinical fields when `HOSPITAL_MIGRATE_LEGACY_SCHEMA=true`; return the setting to false after use. Old approval columns may remain in place and do not gate login. `HOSPITAL_TIME_ZONE` defaults to `Africa/Tunis`.
