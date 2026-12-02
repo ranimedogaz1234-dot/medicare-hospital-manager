@@ -37,6 +37,14 @@ Java (compiled for release 21, run on JDK 25), JavaFX 25 and FXML, Maven, MySQL 
    $env:HOSPITAL_DB_INITIALIZE = 'false'
    ```
 
+   On macOS or Linux, the classpath separator is `:` instead of `;`:
+
+   ```bash
+   mvn compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+   cp="target/classes:$(cat target/classpath.txt)"
+   HOSPITAL_DB_INITIALIZE=true java -cp "$cp" application.tools.InitializeDatabase
+   ```
+
 4. Switch to a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
 5. Choose **Créer un compte médecin**, enter synthetic details and a unique password of at least 12 characters, then sign in. Use **Mes Patients → Ajouter un patient** to create your first patient.
 
