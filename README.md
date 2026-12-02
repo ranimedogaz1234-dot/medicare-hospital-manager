@@ -17,7 +17,7 @@ A JavaFX desktop application that demonstrates how doctors can manage patients, 
 
 ## Technology
 
-Java, JavaFX and FXML, Maven, MySQL, JDBC, and JUnit 5. Passwords use salted PBKDF2-HMAC-SHA256. No external AI service or API key is required.
+Java (compiled for release 21, run on JDK 25), JavaFX 25 and FXML, Maven, MySQL with Connector/J 26.10, JDBC, and JUnit 5.11. Passwords use salted PBKDF2-HMAC-SHA256. No external AI service or API key is required.
 
 ## Screenshot
 
@@ -37,10 +37,18 @@ Java, JavaFX and FXML, Maven, MySQL, JDBC, and JUnit 5. Passwords use salted PBK
    $env:HOSPITAL_DB_INITIALIZE = 'false'
    ```
 
-4. Switch to a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
+   On macOS or Linux, the classpath separator is `:` instead of `;`:
+
+   ```bash
+   mvn compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+   cp="target/classes:$(cat target/classpath.txt)"
+   HOSPITAL_DB_INITIALIZE=true java -cp "$cp" application.tools.InitializeDatabase
+   ```
+
+4. Point `HOSPITAL_DB_USER` and `HOSPITAL_DB_PASSWORD` at a dedicated runtime database account with CRUD privileges limited to this schema, then run `mvn javafx:run`.
 5. Choose **Créer un compte médecin**, enter synthetic details and a unique password of at least 12 characters, then sign in. Use **Mes Patients → Ajouter un patient** to create your first patient.
 
-For the optional administrator workspace, run `java -cp $cp application.tools.CreateAdmin` in an interactive terminal. There are no default credentials. For an existing **local demo** database, back it up and review the schema first. The `application.tools.InitializeClinicalWorkspace` utility adds missing patient assignment and clinical fields when `HOSPITAL_MIGRATE_LEGACY_SCHEMA=true`; return the setting to false after use. Old approval columns may remain in place and do not gate login. `HOSPITAL_TIME_ZONE` defaults to `Africa/Tunis`.
+For the optional administrator workspace, run `java -cp $cp application.tools.CreateAdmin` in an interactive terminal. There are no default credentials. For an existing **local demo** database, back it up and review the schema first. The `application.tools.InitializeClinicalWorkspace` utility adds missing patient assignment and clinical fields when `HOSPITAL_MIGRATE_LEGACY_SCHEMA=true`; return the setting to false after use. Old approval columns may remain in place and do not gate login. `HOSPITAL_TIME_ZONE` defaults to `Africa/Tunis`. `HOSPITAL_ALLOW_LEGACY_PASSWORDS` defaults to false; set it to true only to sign in to an old local demo account whose password predates PBKDF2 hashing.
 
 ## Automated tests
 
