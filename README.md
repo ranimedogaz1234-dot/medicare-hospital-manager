@@ -15,7 +15,7 @@ A JavaFX desktop application that demonstrates how doctors can manage patients, 
 - Dashboard with appointment and clinical record counts and charts.
 - Local, rule-based assistant and a separate administrator workspace.
 
-## Technology
+## Technology 
 
 Java (compiled for release 21, run on JDK 25), JavaFX 25 and FXML, Maven, MySQL with Connector/J 26.10, JDBC, and JUnit 5.11. Passwords use salted PBKDF2-HMAC-SHA256. No external AI service or API key is required.
 
