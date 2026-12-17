@@ -6,7 +6,7 @@ A JavaFX desktop application that demonstrates how doctors can manage patients, 
 
 **Academic demonstration using synthetic data only. This is not a production-ready medical system.** The interface is in French.
 
-## Features
+## Features 
 
 - Doctor self-registration and immediate sign-in. Patients have no login accounts.
 - Patient creation and access scoped to the doctor’s assignments.
