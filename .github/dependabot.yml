@@ -1,0 +1,16 @@
+# Weekly grouped updates for the Maven dependencies and the workflow actions.
+# Major versions arrive as separate pull requests.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      maven:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        update-types: [minor, patch]
