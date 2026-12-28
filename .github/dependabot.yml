@@ -1,16 +1,24 @@
 # Weekly grouped updates for the Maven dependencies and the workflow actions.
-# Major versions arrive as separate pull requests.
+# Major versions are ignored:
+# upgrade those by hand, or remove an `ignore` block to be offered them again.
+# `ignore` with `update-types` does not affect security updates.
 version: 2
 updates:
   - package-ecosystem: maven
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       maven:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         update-types: [minor, patch]
